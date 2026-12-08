@@ -121,21 +121,7 @@
   /* ---- one publication ----------------------------------- */
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
 
-  function renderPaper(pub) {
-    /* One publication is a horizontal row: a small fixed-width figure on the
-       left, text on the right. Entries without a figure just omit the box. */
-    var li = el("li", pub.thumb ? "paper has-thumb" : "paper");
-    li.id = "pub-" + slug(pub.title.split(/[\s:]/)[0]);
-    var body = el("div", "paper-body");
-
-    var target = null;
-    if (pub.links) {
-      TITLE_TARGETS.some(function (k) {
-        if (pub.links[k]) { target = pub.links[k]; return true; }
-        return false;
-      });
-    }
-
+  function appendPreview(li, pub, target) {
     /* 16:9 preview. The box is a fixed shape and the figure is cropped to
        fill it, so figures of any proportion line up across the grid. */
     if (pub.thumb) {
@@ -174,6 +160,25 @@
         li.appendChild(plain);
       }
     }
+
+  }
+
+  function renderPaper(pub) {
+    /* One publication is a horizontal row: a small fixed-width figure on the
+       left, text on the right. Entries without a figure just omit the box. */
+    var li = el("li", pub.thumb ? "paper has-thumb" : "paper");
+    li.id = "pub-" + slug(pub.title.split(/[\s:]/)[0]);
+    var body = el("div", "paper-body");
+
+    var target = null;
+    if (pub.links) {
+      TITLE_TARGETS.some(function (k) {
+        if (pub.links[k]) { target = pub.links[k]; return true; }
+        return false;
+      });
+    }
+
+    appendPreview(li, pub, target);
 
     var title = el("div", "title");
     if (target) {
@@ -410,6 +415,43 @@
     followFragment();
   }
 
+  function renderProjects(projects) {
+    if (!projects || !projects.length) return;
+    var list = document.getElementById("project-list");
+    projects.forEach(function (project) {
+      var item = el("li", "project paper");
+      var body = el("div", "paper-body");
+      var target = project.links && (project.links.arxiv || project.links.models || project.links.project);
+      if (project.thumb) {
+        appendPreview(item, project, target);
+      } else {
+        var placeholder = el("div", "preview project-placeholder");
+        placeholder.appendChild(el("span", "placeholder-name", project.title));
+        placeholder.appendChild(el("span", "placeholder-note", "Logo coming soon"));
+        item.appendChild(placeholder);
+      }
+      // Preserve existing shared publication fragments for the moved entries.
+      item.id = "pub-" + slug(project.title.split(/[\s:]/)[0]);
+      var heading = el("div", "project-heading");
+      heading.appendChild(el("h3", "title", project.title.replace(" Technical Report", "")));
+      body.appendChild(heading);
+      body.appendChild(el("p", "project-description", project.description));
+      var links = el("p", "project-links");
+      ["arxiv", "models", "project"].forEach(function (key) {
+        if (!project.links || !project.links[key]) return;
+        var group = el("span", "project-link");
+        group.appendChild(el("span", "link-bracket", "["));
+        group.appendChild(externalLink(project.links[key], LINK_LABELS[key], null));
+        group.appendChild(el("span", "link-bracket", "]"));
+        links.appendChild(group);
+      });
+      body.appendChild(links);
+      item.appendChild(body);
+      list.appendChild(item);
+    });
+    document.getElementById("projects").hidden = false;
+  }
+
   /* ---- boot ---------------------------------------------- */
   fetch("content.json", { cache: "no-cache" })
     .then(function (res) {
@@ -418,6 +460,7 @@
     })
     .then(function (data) {
       renderNews(data.news);
+      renderProjects(data.projects);
       renderPapers(data.publications);
       if (data.lastUpdated) {
         document.getElementById("last-updated").textContent =

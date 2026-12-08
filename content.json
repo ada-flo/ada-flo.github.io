@@ -1,6 +1,21 @@
 {
-  "lastUpdated": "November 2026",
+  "lastUpdated": "December 2026",
   "news": [
+    {
+      "date": "2026.11",
+      "title": "KORMo-Web released",
+      "note": "a Korean-English vision-based web agent built on KORMo, with Korean web-agent benchmarks",
+      "noteLinks": [
+        {
+          "text": "KORMo-Web released",
+          "url": "https://huggingface.co/collections/KORMo-VL/kormo-web"
+        },
+        {
+          "text": "Korean web-agent benchmarks",
+          "url": "https://huggingface.co/collections/KORMo-VL/kormo-web-benchmark"
+        }
+      ]
+    },
     {
       "date": "2026.11",
       "title": "Two papers accepted to Findings of EACL 2027",
@@ -260,6 +275,51 @@
         "multilingual"
       ],
       "tldr": "Predicts the best multilingual data mixture for a tokenizer by regressing compression from small proxy runs."
+    }
+  ],
+  "projects": [
+    {
+      "title": "KORMo-Web",
+      "year": "2026",
+      "description": "Built a pipeline to generate synthetic web browsing trajectories for training Korean-English multimodal agents.",
+      "links": {
+        "models": "https://huggingface.co/collections/KORMo-VL/kormo-web"
+      },
+      "thumb": "assets/img/kormo-web.svg",
+      "thumbmap": [
+        {
+          "label": "KORMo-Web-4B",
+          "url": "https://huggingface.co/KORMo-VL/KORMo-Web-4B",
+          "top": "21.538%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
+        },
+        {
+          "label": "KORMo-Web-9B",
+          "url": "https://huggingface.co/KORMo-VL/KORMo-Web-9B",
+          "top": "40.769%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
+        },
+        {
+          "label": "KORMo-Web-11B",
+          "url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
+          "top": "60.000%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
+        },
+        {
+          "label": "KORMo-Web benchmarks",
+          "url": "https://huggingface.co/collections/KORMo-VL/kormo-web-benchmark",
+          "top": "79.231%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
+        }
+      ]
     },
     {
       "title": "KORMo: Korean Open Reasoning Model for Everyone",
@@ -316,42 +376,44 @@
         "korean"
       ],
       "tldr": "The first fully open LLM from the Korean open-source community: every dataset, training recipe, and intermediate checkpoint released.",
-      "thumb": "assets/img/kormo.jpg",
+      "thumb": "assets/img/kormo.svg",
       "thumbmap": [
         {
           "label": "KORMo-10B collection",
           "url": "https://huggingface.co/collections/KORMo-Team/kormo-10b",
-          "top": "21.33%",
-          "height": "16.67%",
-          "left": "2.81%",
-          "width": "94.38%"
+          "top": "21.538%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
         },
         {
           "label": "KORMo pretraining datasets collection",
           "url": "https://huggingface.co/collections/KORMo-Team/kormo-pretraining-datasets",
-          "top": "40.44%",
-          "height": "16.67%",
-          "left": "2.81%",
-          "width": "94.38%"
+          "top": "40.769%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
         },
         {
           "label": "KORMo midtraining datasets collection",
           "url": "https://huggingface.co/collections/KORMo-Team/kormo-midtraining-datasets",
-          "top": "59.56%",
-          "height": "16.67%",
-          "left": "2.81%",
-          "width": "94.38%"
+          "top": "60.000%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
         },
         {
           "label": "KORMo SFT datasets collection",
           "url": "https://huggingface.co/collections/KORMo-Team/kormo-sft-datasets",
-          "top": "78.67%",
-          "height": "16.67%",
-          "left": "2.81%",
-          "width": "94.38%"
+          "top": "79.231%",
+          "height": "16.538%",
+          "left": "3.030%",
+          "width": "93.939%"
         }
       ],
-      "selected": true
+      "selected": true,
+      "year": "2025",
+      "description": "Constructed Korean instruction-tuning data by translating and curating existing English datasets."
     },
     {
       "title": "Linq-Embed-Mistral Technical Report",
@@ -391,7 +453,9 @@
         "embedding"
       ],
       "tldr": "Technical report on a Korean and law specialized embedding model that reached first place on MTEB retrieval.",
-      "thumb": "assets/img/linq.jpg"
+      "thumb": "assets/img/linq.svg",
+      "year": "2024",
+      "description": "Led synthetic training-data generation for Korean and legal-domain embeddings."
     }
   ]
 }
