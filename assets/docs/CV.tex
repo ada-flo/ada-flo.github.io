@@ -1,5 +1,5 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=0.85in,top=0.6in,bottom=0.46in]{geometry}
+\usepackage[margin=0.85in,top=0.6in,bottom=0.6in]{geometry}
 \usepackage{fontspec}
 \setmainfont{Geist}[
   Path            = /Users/flo/Library/Fonts/,
@@ -8,32 +8,32 @@
   ItalicFont      = Geist-Italic,
   BoldFont        = Geist-Medium,
   BoldItalicFont  = Geist-MediumItalic,
-  Scale           = 0.94
+  Scale           = 1.0
 ]
 % SemiBold is reserved for headings; inline bold is the lighter Medium.
 \newfontfamily\headfont{Geist}[
   Path        = /Users/flo/Library/Fonts/,
   Extension   = .otf,
   UprightFont = Geist-SemiBold,
-  Scale       = 0.94
+  Scale       = 1.0
 ]
 \newfontfamily\secfont{Geist}[
   Path        = /Users/flo/Library/Fonts/,
   Extension   = .otf,
   UprightFont = Geist-Bold,
-  Scale       = 0.94
+  Scale       = 1.0
 ]
 \newfontfamily\authorfont{Geist}[
   Path        = /Users/flo/Library/Fonts/,
   Extension   = .otf,
   UprightFont = Geist-Light,
-  Scale       = 0.94
+  Scale       = 1.0
 ]
 \newfontfamily\yearfont{Geist}[
   Path        = /Users/flo/Library/Fonts/,
   Extension   = .otf,
   UprightFont = Geist-Regular,
-  Scale       = 0.94
+  Scale       = 1.0
 ]
 \linespread{1.06}
 \usepackage{xcolor}
@@ -42,6 +42,7 @@
 \definecolor{venuegray}{HTML}{555555}
 \definecolor{authorgray}{HTML}{3F3F3F}
 \definecolor{linkblue}{HTML}{35566F}
+\definecolor{bracketgray}{HTML}{999999}
 \definecolor{titleblue}{HTML}{3E454D}  % unlinked titles: slate, softer than black but not link blue
 \usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,citecolor=linkblue]{hyperref}
 
@@ -55,7 +56,7 @@
 
 % Large section header, indented to line up with the content column
 \newcommand{\cvsection}[1]{%
-  \vspace{5.5pt}%
+  \vspace{20pt}%
   \hspace*{\yearw}{\Large\secfont #1}\par
   \vspace{0.65em}%
 }
@@ -114,49 +115,57 @@ M.S. Student, \href{https://sites.google.com/view/aailab}{Multimodal Language Pr
 
 \vspace{14pt}\cvsection{Education}
 
-\entry{2025 - 2027}{M.S. in Culture Technology}{KAIST}{%
+\entry{Aug 2027\\(expected)}{M.S. in Culture Technology}{KAIST}{%
 Advised by \href{https://ct.kaist.ac.kr/boards/view/faculty_board_en/4247}{Prof.\ KyungTae Lim}, \href{https://sites.google.com/view/aailab}{Multimodal Language Processing Lab}%
 }
 
-\entry{2020 - 2025}{B.S. in Computer Science and Engineering}{Seoul National University}{%
+\entry{Feb 2025}{B.S. in Computer Science and Engineering}{Seoul National University}{%
 {\headfont\color{black}B.S. in Mathematical Sciences}%
+}
+
+\cvsection{Projects}
+
+\ientry{2026}{{\headfont KORMo-Web}, KAIST MLP Lab}{%
+Built a pipeline to generate synthetic web browsing trajectories for training Korean-English multimodal agents.\\[3pt]
+{\small\textcolor{bracketgray}{[}\href{https://huggingface.co/collections/KORMo-VL/kormo-web}{HuggingFace}\textcolor{bracketgray}{]}}%
+}
+
+\ientry{2025}{{\headfont KORMo: Korean Open Reasoning Model for Everyone}}{%
+Constructed Korean instruction-tuning data by translating and curating existing English datasets.\\[3pt]
+{\small\textcolor{bracketgray}{[}\href{https://arxiv.org/abs/2510.09426}{arXiv}\textcolor{bracketgray}{]}\hspace{0.65em}\textcolor{bracketgray}{[}\href{https://huggingface.co/collections/KORMo-Team/kormo-10b}{HuggingFace}\textcolor{bracketgray}{]}}%
+}
+
+\ientry{2024}{{\headfont Linq-Embed-Mistral}, LinqAlpha}{%
+Led synthetic training-data generation for Korean and legal-domain embeddings.\\[3pt]
+{\small\textcolor{bracketgray}{[}\href{https://arxiv.org/abs/2412.03223}{arXiv}\textcolor{bracketgray}{]}\hspace{0.65em}\textcolor{bracketgray}{[}\href{https://linqalpha.com/blog/linq-embed-mistral}{Project page}\textcolor{bracketgray}{]}}%
 }
 
 \cvsection{Publications}
 
-\paper{2027}{\textcolor{titleblue}{EVIDENT: Evaluating Evidence Grounding in GUI Agents}}{%
+\paper{2027}{\href{https://arxiv.org/abs/2611.20488}{EVIDENT: Evaluating Evidence Grounding in GUI Agents}}{%
 Yerin Nam*, \me*, MinKyu Kim, SeungWoo Song, HanGyeol Yoo, Jihyo Kim, and~KyungTae~Lim%
-}{EACL2027 Findings $\cdot$ To appear}
+}{EACL 2027 Findings $\cdot$ To appear}
 
 \paper{2027}{\textcolor{titleblue}{TraceCIR: Executable Intent Trajectories for Stateful Language Grounding in Multi-Turn Image Retrieval}}{%
 Chan Hur*, \me*, Jun Seo Kim, Won Jun Oh, Hyung Wook Noh, and~KyungTae~Lim%
-}{EACL2027 Findings $\cdot$ To appear}
+}{EACL 2027 Findings $\cdot$ To appear}
 
 \paper{2026}{\href{https://aclanthology.org/2026.emnlp-main.1230/}{Hidden Threat in Synthetic Data: Covert Targeted Bias Injection through Benign Text}}{%
 \me, Jihyo Kim, SeungWoo Song, Junghun Yuk, Minjoon Kee, Hoyun Song, and~KyungTae~Lim%
-}{EMNLP2026}
+}{EMNLP 2026}
 
 \paper{2026}{\href{https://aclanthology.org/2026.emnlp-main.1286/}{MENTOR: Reinforcement Learning via Flexible Teacher-Optimized Rewards for Tool-Use Distillation}}{%
 ChangSu Choi, Hoyun Song, Dongyeon Kim, \me, WooHyeon Jung, SunJin Park, NohHyeob Bae, Seona Yu, and~KyungTae~Lim%
-}{EMNLP2026}
+}{EMNLP 2026}
 
 \paper{2026}{\href{https://aclanthology.org/2026.eacl-long.298/}{TReX: Tokenizer Regression for Optimal Data Mixture}}{%
 Inho Won*, HanGyeol Yoo*, \me, Jungyeul Park, Hoyun Song, and~KyungTae~Lim%
-}{EACL2026}
+}{EACL 2026}
 
-\paper{2025}{\href{https://arxiv.org/abs/2510.09426}{KORMo: Korean Open Reasoning Model for Everyone}}{%
-Minjun Kim, HyeonSeok Lim, HanGyeol Yoo, Inho Won, SeungWoo Song, \me, Junghun Yuk, ChangSu Choi, Dongjae Shin, Huije Lee, Hoyun Song, Alice Oh, and~KyungTae~Lim%
-}{arXiv. The first fully open LLM from the Korean open-source community}
-
-\paper{2024}{\href{https://arxiv.org/abs/2412.03223}{Linq-Embed-Mistral Technical Report}}{%
-Chanyeol Choi, Junseong Kim, Seolhwa Lee, Jihoon Kwon, Sangmo Gu, Yejin Kim, \me, and Jy-yong Sohn%
-}{arXiv. Ranked \#1 on the MTEB retrieval leaderboard at release}
-
-\newpage
 \cvsection{Experience}
 
 \ientry{Jan - Feb 2024}{{\headfont Research Intern}, \href{https://linqalpha.com/}{LinqAlpha}}{%
-Led synthetic training-data generation for a Korean and legal-domain embedding model.%
+Worked on Linq-Embed-Mistral, a Korean and legal-domain embedding model ranked \#1 on the MTEB retrieval leaderboard at release.%
 }
 
 \vspace{5pt}
