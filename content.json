@@ -281,7 +281,7 @@
     {
       "title": "KORMo-Web",
       "year": "2026",
-      "description": "Built a pipeline to generate synthetic web browsing trajectories for training Korean-English multimodal agents.",
+      "description": "A Korean-English vision-language web agent (11B), developed over six months using 48 NVIDIA B200 GPUs for data generation, training, and evaluation.",
       "links": {
         "models": "https://huggingface.co/collections/KORMo-VL/kormo-web"
       },
@@ -413,7 +413,7 @@
       ],
       "selected": true,
       "year": "2025",
-      "description": "Constructed Korean instruction-tuning data by translating and curating existing English datasets."
+      "description": "The first fully open Korean-English bilingual language model (10B), with publicly released training data, recipes, and intermediate checkpoints."
     },
     {
       "title": "Linq-Embed-Mistral Technical Report",
@@ -455,7 +455,7 @@
       "tldr": "Technical report on a Korean and law specialized embedding model that reached first place on MTEB retrieval.",
       "thumb": "assets/img/linq.svg",
       "year": "2024",
-      "description": "Led synthetic training-data generation for Korean and legal-domain embeddings."
+      "description": "A Mistral-based text embedding model trained with refined synthetic data, ranked #1 on MTEB retrieval at release."
     }
   ]
 }
