@@ -4,7 +4,7 @@
     {
       "date": "2026.11",
       "title": "KORMo-Web released",
-      "note": "a Korean-English vision-based web agent built on KORMo, with Korean web-agent benchmarks",
+      "note": "a Korean-English vision-language web agent, with Korean web-agent benchmarks",
       "noteLinks": [
         {
           "text": "KORMo-Web released",
